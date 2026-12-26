@@ -1,0 +1,285 @@
+/* ============================================================
+   Портал «Название_портала» — тёмно-синяя + янтарная тема
+   ============================================================ */
+:root{
+  --navy:#1e293b;
+  --navy-dark:#0f172a;
+  --navy-light:#334155;
+  --amber:#f59e0b;
+  --amber-dark:#d97706;
+  --amber-light:#fef3c7;
+  --amber-soft:#fffbeb;
+  --white:#ffffff;
+  --bg:#f1f5f9;
+  --border:#e2e8f0;
+  --text:#1e293b;
+  --muted:#64748b;
+  --ok:#16a34a;
+  --ok-bg:#dcfce7;
+  --radius:12px;
+  --shadow:0 6px 20px rgba(15,23,42,.12);
+  --shadow-sm:0 2px 8px rgba(15,23,42,.08);
+  --transition:.2s ease;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+a{color:var(--amber-dark);text-decoration:none;transition:color var(--transition)}
+a:hover{color:var(--navy);text-decoration:underline}
+img{max-width:100%;display:block}
+
+/* ---------- Шапка ---------- */
+header.top{
+  background:var(--navy);
+  padding:14px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:0;
+  z-index:50;
+  border-bottom:3px solid var(--amber);
+}
+header.top .logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+  color:var(--white);
+  font-size:1.3rem;
+  white-space:nowrap;
+  text-decoration:none;
+}
+header.top .logo img{
+  height:36px;
+  width:auto;
+  display:block;
+  border-radius:8px;
+  object-fit:contain;
+  background:var(--white);
+  padding:2px;
+}
+header.top .logo:hover{text-decoration:none;color:var(--amber)}
+header.top nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 18px;
+  align-items:center;
+}
+header.top nav a{
+  font-weight:600;
+  color:#cbd5e1;
+  padding:4px 0;
+  border-bottom:2px solid transparent;
+  transition:color var(--transition),border-color var(--transition);
+}
+header.top nav a:hover{
+  color:var(--amber);
+  border-bottom-color:var(--amber);
+  text-decoration:none;
+}
+
+/* ---------- Контейнер ---------- */
+.container{
+  max-width:1100px;
+  margin:24px auto;
+  padding:0 16px;
+  width:100%;
+  flex:1;
+}
+
+/* ---------- Карточки ---------- */
+.card{
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:24px;
+  margin-bottom:20px;
+  border-top:4px solid var(--amber);
+}
+
+h1,h2,h3{color:var(--navy);margin-bottom:16px;line-height:1.25}
+h1{font-size:1.6rem}
+h2{font-size:1.25rem;margin-top:12px}
+h3{font-size:1.05rem}
+p{margin-bottom:10px}
+.muted{color:var(--muted);font-size:.9rem}
+ol,ul{margin:10px 0 16px 22px;line-height:1.8}
+
+/* ---------- Кнопки ---------- */
+.btn{
+  display:inline-block;
+  background:var(--amber);
+  color:var(--navy-dark);
+  border:none;
+  padding:10px 20px;
+  border-radius:var(--radius);
+  font-weight:700;
+  font-size:1rem;
+  cursor:pointer;
+  text-align:center;
+  transition:background var(--transition),transform .1s ease,box-shadow var(--transition);
+}
+.btn:hover{background:var(--amber-dark);color:var(--white);text-decoration:none;box-shadow:var(--shadow-sm)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-outline{
+  background:transparent;
+  color:var(--navy);
+  border:2px solid var(--navy);
+}
+.btn-outline:hover{background:var(--navy);color:var(--white)}
+.btn-sm{padding:6px 12px;font-size:.9rem}
+
+/* ---------- Формы ---------- */
+.form-group{margin-bottom:14px}
+label{display:block;font-weight:600;margin-bottom:4px;color:var(--navy)}
+input,select,textarea{
+  width:100%;
+  padding:10px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  font-size:1rem;
+  font-family:inherit;
+  background:var(--white);
+  transition:border-color var(--transition),box-shadow var(--transition);
+}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--amber);
+  box-shadow:0 0 0 3px var(--amber-light);
+}
+textarea{min-height:80px;resize:vertical}
+input[type="file"]{padding:6px;background:var(--amber-soft)}
+input[type="date"]{cursor:pointer}
+.error{color:#b91c1c;font-size:.9rem;margin-top:4px}
+
+/* ---------- Сообщения ---------- */
+.alert{padding:10px 14px;border-radius:var(--radius);margin-bottom:14px;animation:fade .3s ease}
+.alert-error{background:#fee2e2;color:#b91c1c;border:1px solid #ef4444}
+.alert-ok{background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok)}
+
+/* ---------- Таблицы ---------- */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:10px;
+  background:var(--white);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--navy);color:var(--white);font-weight:700;white-space:nowrap}
+tr:hover td{background:var(--amber-soft)}
+tr:last-child td{border-bottom:none}
+.badge{
+  display:inline-block;padding:3px 10px;border-radius:20px;font-size:.85rem;
+  background:var(--amber-light);color:var(--amber-dark);white-space:nowrap;font-weight:600;
+}
+
+/* ---------- Слайдер ---------- */
+.slider{
+  position:relative;overflow:hidden;border-radius:var(--radius);
+  width:100%;max-width:640px;margin:0 auto 20px;
+  background:var(--navy);box-shadow:var(--shadow);
+}
+.slider img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:contain;opacity:0;transition:opacity .6s ease;
+}
+.slider img:first-child{position:relative;opacity:1}
+.slider img.active{opacity:1}
+.slider button{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(245,158,11,.85);color:var(--navy-dark);border:none;
+  width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;
+  transition:background var(--transition),transform var(--transition);
+}
+.slider button:hover{background:var(--amber);transform:translateY(-50%) scale(1.08)}
+.slider .prev{left:10px}
+.slider .next{right:10px}
+
+/* ---------- Анимации ---------- */
+.fade-in{animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Пагинация ---------- */
+.pagination{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.pagination .btn{padding:6px 12px;font-size:.9rem}
+
+/* ---------- Действия в таблице ---------- */
+.actions{display:flex;flex-direction:column;gap:6px}
+.actions form{display:flex;gap:6px;flex-wrap:wrap}
+.actions textarea{min-height:60px}
+
+/* ---------- Блок отзыва ---------- */
+.review-box{
+  margin-top:8px;padding:10px 12px;background:var(--amber-soft);
+  border-left:4px solid var(--amber);border-radius:var(--radius);max-width:420px;
+}
+.review-title{font-weight:700;color:var(--amber-dark);margin-bottom:4px;font-size:.9rem}
+.review-text{color:var(--text);font-size:.95rem;line-height:1.5;word-break:break-word}
+
+/* ---------- Футер ---------- */
+footer.bottom{
+  background:var(--navy-dark);
+  color:#cbd5e1;
+  padding:24px 16px;
+  margin-top:auto;
+  border-top:3px solid var(--amber);
+}
+footer.bottom .footer-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
+}
+footer.bottom h4{color:var(--amber);margin-bottom:6px;font-size:1rem}
+footer.bottom a{color:#cbd5e1}
+footer.bottom a:hover{color:var(--amber)}
+footer.bottom .copy{width:100%;text-align:center;margin-top:14px;font-size:.85rem;color:#94a3b8}
+
+/* ---------- Адаптив: планшет ---------- */
+@media (max-width:768px){
+  header.top{padding:12px 16px}
+  header.top .logo{font-size:1.1rem}
+  header.top .logo img{height:30px}
+  .container{padding:0 12px}
+  .card{padding:18px}
+  h1{font-size:1.35rem}
+}
+
+/* ---------- Адаптив: смартфон ---------- */
+@media (max-width:480px){
+  header.top{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px}
+  header.top .logo{font-size:1.1rem;gap:6px}
+  header.top .logo img{height:28px}
+  header.top nav a{display:inline-block;margin:0 10px 0 0}
+  .container{padding:0 8px;margin:16px auto}
+  .card{padding:14px;border-radius:8px}
+  h1{font-size:1.2rem}
+  h2{font-size:1.05rem}
+  table{font-size:.85rem;display:block;overflow-x:auto;white-space:nowrap}
+  th,td{padding:6px}
+  .btn{padding:8px 14px;font-size:.9rem;width:100%}
+  .btn-outline{width:100%}
+  .slider{max-width:100%}
+  .slider button{width:32px;height:32px;font-size:1rem}
+  .actions{flex-direction:column}
+  .actions form{flex-direction:column}
+  .actions select,.actions button{width:100%}
+  .review-box{max-width:100%}
+  footer.bottom .footer-inner{flex-direction:column}
+}
